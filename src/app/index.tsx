@@ -1,10 +1,17 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
+import Logo from "../assets/img/android-icon-foreground.png";
 
 const Home = () => {
   return (
     <View style={styles.container}>
-      <Text>The Number 1</Text>
-      <Text>Reading List</Text>
+      <Image source={Logo} />
+
+      <Text style={[styles.title, { color: "purple" }]}>The Number 1</Text>
+      <Text style={{ marginTop: 20, fontWeight: 700 }}>Reading List</Text>
+
+      <View style={styles.card}>
+        <Text>Hello this is card</Text>
+      </View>
     </View>
   );
 };
@@ -16,6 +23,16 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+  },
+  title: {
+    fontWeight: "bold",
+    fontSize: 18,
+  },
+  card: {
+    backgroundColor: "#eee",
+    padding: 20,
+    borderRadius: 5,
+    borderColor: "#eddd",
   },
 });
 
