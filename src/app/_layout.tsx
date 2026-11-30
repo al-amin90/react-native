@@ -1,21 +1,30 @@
+import { Colors } from "@/constants/theme";
 import { Stack } from "expo-router";
-import { StyleSheet } from "react-native";
+import { StatusBar, StyleSheet, useColorScheme } from "react-native";
 
 const RootLayout = () => {
+  const colorScheme = useColorScheme();
+  const theme = Colors[colorScheme] ?? Colors.light;
+
+  console.log(colorScheme);
+
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: "purple" },
-        headerTintColor: "red",
-      }}
-    >
-      <Stack.Screen name="index" options={{ title: "Home" }} />
-      <Stack.Screen
-        name="about"
-        options={{ title: "About", headerShown: false }}
-      />
-      <Stack.Screen name="contact" options={{ title: "Contact" }} />
-    </Stack>
+    <>
+      <StatusBar value="auto" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: theme.background },
+          headerTintColor: theme.text,
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: "Home" }} />
+        <Stack.Screen
+          name="about"
+          options={{ title: "About", headerShown: false }}
+        />
+        <Stack.Screen name="contact" options={{ title: "Contact" }} />
+      </Stack>
+    </>
   );
 };
 
