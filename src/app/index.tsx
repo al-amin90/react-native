@@ -1,23 +1,33 @@
+import Spacer from "@/components/Spacer";
+import ThemedLogo from "@/components/ThemedLogo";
+import { ThemedText } from "@/components/ThemedText";
+import { ThemedView } from "@/components/ThemedView";
 import { Link } from "expo-router";
-import { Image, StyleSheet, Text, View } from "react-native";
-import Logo from "../assets/img/android-icon-foreground.png";
+import { StyleSheet, View } from "react-native";
 
 const Home = () => {
   return (
-    <View style={styles.container}>
-      <Image source={Logo} />
-      <Text style={[styles.title, { color: "purple" }]}>The Number 1</Text>
-      <Text style={{ marginTop: 20, fontWeight: 700 }}>Reading List</Text>
+    <ThemedView style={styles.container}>
+      <ThemedLogo style={styles.img} />
+      <Spacer height={10} />
+      <ThemedText type="title" themeColor="title">
+        The Number 1
+      </ThemedText>
+      <ThemedText type="smallBold" themeColor="text">
+        Reading List
+      </ThemedText>
       <View style={styles.card}>
-        <Text>Hello this is card</Text>
+        <ThemedText type="smallBold" themeColor="text">
+          Hello this is card
+        </ThemedText>
       </View>
       <Link style={styles.link} href="/about">
-        About Page
+        <ThemedText type="linkPrimary">About Page</ThemedText>
       </Link>{" "}
       <Link style={styles.link} href="/contact">
-        Contact Page
+        <ThemedText type="linkPrimary">Contact Page</ThemedText>
       </Link>
-    </View>
+    </ThemedView>
   );
 };
 
@@ -33,6 +43,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 18,
   },
+
   card: {
     backgroundColor: "#eee",
     padding: 20,

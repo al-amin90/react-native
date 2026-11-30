@@ -1,14 +1,15 @@
+import { ThemedView } from "@/components/ThemedView";
 import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
 const About = () => {
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
       <Text style={[styles.title, { color: "purple" }]}>about Page</Text>
       <Link style={styles.link} href={"/"}>
         Home Back{" "}
       </Link>
-    </View>
+    </ThemedView>
   );
 };
 
