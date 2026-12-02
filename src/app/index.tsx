@@ -21,11 +21,11 @@ const Home = () => {
           Hello this is card
         </ThemedText>
       </View>
-      <Link style={styles.link} href="/about">
-        <ThemedText type="linkPrimary">About Page</ThemedText>
+      <Link style={styles.link} href="/login">
+        <ThemedText type="linkPrimary">Login</ThemedText>
       </Link>{" "}
-      <Link style={styles.link} href="/contact">
-        <ThemedText type="linkPrimary">Contact Page</ThemedText>
+      <Link style={styles.link} href="/register">
+        <ThemedText type="linkPrimary">Register</ThemedText>
       </Link>
     </ThemedView>
   );
