@@ -27,6 +27,9 @@ const Home = () => {
       <Link style={styles.link} href="/register">
         <ThemedText type="linkPrimary">Register</ThemedText>
       </Link>
+      <Link style={styles.link} href="/profile">
+        <ThemedText type="linkPrimary">Profile</ThemedText>
+      </Link>
     </ThemedView>
   );
 };

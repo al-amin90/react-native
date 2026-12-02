@@ -1,13 +1,7 @@
-import { Colors } from "@/constants/theme";
 import { Stack } from "expo-router";
-import { StatusBar, StyleSheet, useColorScheme } from "react-native";
+import { StatusBar, StyleSheet } from "react-native";
 
-const RootLayout = () => {
-  const colorScheme = useColorScheme();
-  const theme = Colors[colorScheme] ?? Colors.light;
-
-  console.log(colorScheme);
-
+const AuthLayout = () => {
   return (
     <>
       <StatusBar barStyle="auto" />
@@ -16,18 +10,11 @@ const RootLayout = () => {
           headerShown: false,
           animation: "none",
         }}
-      >
-        <Stack.Screen name="index" options={{ title: "Home" }} />
-        <Stack.Screen
-          name="about"
-          options={{ title: "About", headerShown: false }}
-        />
-        <Stack.Screen name="contact" options={{ title: "Contact" }} />
-      </Stack>
+      ></Stack>
     </>
   );
 };
 
-export default RootLayout;
+export default AuthLayout;
 
 const styles = StyleSheet.create({});
