@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/theme";
+import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useColorScheme } from "react-native";
 
@@ -25,25 +26,45 @@ const DashboardLayout = () => {
         },
       }}
     >
-      <Tabs.Screen name="books" options={{ title: "Books" }} />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              size={24}
+              color={focused ? theme.iconColorFocused : theme.iconColor}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="books"
+        options={{
+          title: "Books",
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name={focused ? "book" : "book-outline"}
+              size={24}
+              color={focused ? theme.iconColorFocused : theme.iconColor}
+            />
+          ),
+        }}
+      />
 
       <Tabs.Screen
         name="create"
         options={{
           title: "Create",
-          // tabBarIcon: ({ color, size }) => (
-          //   <Ionicons name="add-circle-outline" size={size} color={color} />
-          // ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Profile",
-          // tabBarIcon: ({ color, size }) => (
-          //   <Ionicons name="person-outline" size={size} color={color} />
-          // ),
+          tabBarIcon: ({ focused }) => (
+            <Ionicons
+              name={focused ? "create" : "create-outline"}
+              size={24}
+              color={focused ? theme.iconColorFocused : theme.iconColor}
+            />
+          ),
         }}
       />
     </Tabs>
