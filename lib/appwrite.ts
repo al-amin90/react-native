@@ -1,6 +1,6 @@
 import "react-native-url-polyfill/auto";
 
-import { Account, Client, ID, TablesDB } from "react-native-appwrite";
+import { Account, Avatars, Client, ID, TablesDB } from "react-native-appwrite";
 
 const client = new Client()
   .setEndpoint("https://sgp.cloud.appwrite.io/v1")
@@ -8,6 +8,7 @@ const client = new Client()
   .setPlatform("com.alamin.awesome01");
 
 export const account = new Account(client);
+export const avatars = new Avatars(client);
 
 export const tablesDB = new TablesDB(client);
 export { client, ID };
