@@ -2,12 +2,11 @@ import { StyleSheet } from "react-native";
 
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import Spacer from "../../components/Spacer";
 
 const Books = () => {
   return (
-    <ThemedView style={styles.container}>
-      <Spacer />
+    <ThemedView style={styles.container} safe={true}>
+      {/* <Spacer /> */}
       <ThemedText type={"title"} style={styles.heading}>
         Your Reading List
       </ThemedText>
@@ -20,7 +19,7 @@ export default Books;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
+    // justifyContent: "center",
     alignItems: "stretch",
   },
   heading: {
